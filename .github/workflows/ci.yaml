@@ -33,15 +33,9 @@ jobs:
       - name: 'Install xmllint'
         run: 'sudo apt update && sudo apt install libxml2-utils'
 
-      - name: 'Create .Build dir for xsd download'
-        run: 'mkdir .Build/'
-
-      - name: 'Fetch schema for xliff'
-        run: 'wget https://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd --output-document=.Build/xliff-core-1.2-strict.xsd'
-
       - name: 'Lint TYPO3 language files'
         run: |
-            xmllint --schema .Build/xliff-core-1.2-strict.xsd --noout $(find Resources -name '*.xlf')
+            xmllint --schema .Build/schemas/xliff-core-1.2-strict.xsd --noout $(find Resources -name '*.xlf')
 
       - name: 'Install dependencies'
         run: 'composer install --prefer-dist --no-progress'

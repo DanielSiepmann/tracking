@@ -1,3 +1,4 @@
+.Build/ export-ignore
 Tests export-ignore
 .github export-ignore
 shell.nix export-ignore
