@@ -3,12 +3,8 @@
 }:
 
 let
-  php = pkgs.php85.buildEnv {
-    extensions = { enabled, all }: enabled ++ (with all; [
-      xdebug
-    ]);
+  php = pkgs.php86.buildEnv {
     extraConfig = ''
-      xdebug.mode = debug
       memory_limit = 4G
     '';
   };

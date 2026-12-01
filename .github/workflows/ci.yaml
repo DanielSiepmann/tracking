@@ -65,6 +65,9 @@ jobs:
           - db-version: '8'
             php-version: '8.5'
             typo3-version: '^14.3'
+          - db-version: '8'
+            php-version: '8.6'
+            typo3-version: '^14.3'
     steps:
       - uses: 'actions/checkout@v4'
 
