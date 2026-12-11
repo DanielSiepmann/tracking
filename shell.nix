@@ -49,9 +49,10 @@ let
     name = "project-lint-php";
     runtimeInputs = [
       phpEnv
+      pkgs.git
     ];
     text = ''
-      find ./*.php Classes Configuration Tests -name '*.php' -print0 | xargs -0 -n 1 -P 4 php -l
+      git ls-files -z '*.php' | xargs -0 -n 1 -P 4 php -l
     '';
   };
   projectPhpstan = pkgs.writeShellApplication {
