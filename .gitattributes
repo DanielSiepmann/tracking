@@ -1,6 +1,6 @@
 .Build/ export-ignore
 Tests export-ignore
-.github export-ignore
+.forgejo export-ignore
 shell.nix export-ignore
 
 .gitattributes export-ignore

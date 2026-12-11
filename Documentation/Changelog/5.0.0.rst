@@ -1,0 +1,29 @@
+5.0.0
+=====
+
+Breaking
+--------
+
+* Drop support for PHP 8.2.
+  PHP 8.2 reaches its end of life at the end of 2026 and is no longer tested in CI.
+
+Features
+--------
+
+Nothing
+
+Fixes
+-----
+
+Nothing
+
+Tasks
+-----
+
+* Move CI from GitHub Actions to Forgejo Actions.
+  Tests now run against MariaDB instead of MySQL.
+
+Deprecation
+-----------
+
+Nothing

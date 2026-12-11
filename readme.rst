@@ -35,6 +35,12 @@ PSR-14 Event Dispatcher
 EXT:dashboard
    Used to visualize collected tracking information.
 
+Continuous integration
+======================
+
+Checks run on Forgejo Actions:
+https://git.daniel-siepmann.de/danielsiepmann/tracking/actions
+
 Thanks
 ======
 

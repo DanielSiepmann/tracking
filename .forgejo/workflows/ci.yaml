@@ -1,0 +1,59 @@
+name: 'CI'
+
+'on':
+  push:
+    branches:
+      - 'main'
+  pull_request:
+
+jobs:
+  base-qa:
+    runs-on: 'nix'
+    steps:
+      - uses: 'actions/ci/checkout@v1'
+
+      - uses: 'actions/ci/yamllint@v1'
+        with:
+          paths: '.'
+
+      - name: 'Validate composer.json'
+        run: 'nix-shell --run project-validate-composer'
+
+      - name: 'Install dependencies'
+        run: 'nix-shell --run project-install'
+
+      - name: 'Validate XML files'
+        run: 'nix-shell --run project-validate-xml'
+
+      - name: 'Coding Guideline'
+        run: 'nix-shell --run project-cgl'
+
+  advanced-qa:
+    runs-on: 'nix'
+    needs:
+      - 'base-qa'
+    strategy:
+      matrix:
+        php:
+          - 'php83'
+          - 'php84'
+          - 'php85'
+          - 'php86'
+    steps:
+      - uses: 'actions/ci/checkout@v1'
+
+      - uses: 'actions/ci/nixpkgs-version@v1'
+        with:
+          arguments: '--argstr php ${{ matrix.php }}'
+
+      - name: 'PHP lint'
+        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-lint-php'
+
+      - name: 'Install dependencies'
+        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-install'
+
+      - name: 'Code Quality (by PHPStan)'
+        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-phpstan'
+
+      - name: 'PHPUnit Tests'
+        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-test-mariadb'
