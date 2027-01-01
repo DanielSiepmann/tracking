@@ -30,7 +30,21 @@ abstract class AbstractFunctionalTestCase extends FunctionalTestCase
 {
     use TestingFramework;
 
-    protected array $testExtensionsToLoad = ['danielsiepmann/tracking'];
+    protected array $testExtensionsToLoad = [
+        'danielsiepmann/tracking',
+    ];
 
-    protected array $coreExtensionsToLoad = ['typo3/cms-dashboard'];
+    protected array $coreExtensionsToLoad = [
+        'typo3/cms-dashboard',
+    ];
+
+    protected array $pathsToLinkInTestInstance = [
+        'typo3conf/ext/tracking/Tests/Functional/Fixtures/sites' => 'typo3conf/sites',
+    ];
+
+    protected array $configurationToUseInTestInstance = [
+        'SYS' => [
+            'folderCreateMask' => '0775',
+        ],
+    ];
 }

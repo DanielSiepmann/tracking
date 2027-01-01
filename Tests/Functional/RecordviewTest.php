@@ -34,21 +34,15 @@ use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 #[CoversNothing]
 final class RecordviewTest extends AbstractFunctionalTestCase
 {
-    protected array $pathsToLinkInTestInstance = [
-        'typo3conf/ext/tracking/Tests/Functional/Fixtures/sites' => 'typo3conf/sites',
-    ];
-
-    protected array $configurationToUseInTestInstance = [
-        'FE' => [
-            'cacheHash' => [
-                'enforceValidation' => false,
-            ],
-        ],
-    ];
-
     protected function setUp(): void
     {
         $this->testExtensionsToLoad[] = 'typo3conf/ext/tracking/Tests/Functional/Fixtures/Extensions/recordview';
+        $this->configurationToUseInTestInstance['FE'] = [
+            'cacheHash' => [
+                'enforceValidation' => false,
+            ],
+        ];
+
         parent::setUp();
 
         $this->importPHPDataSet(__DIR__ . '/Fixtures/Pages.php');

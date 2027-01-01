@@ -36,10 +36,6 @@ use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequestCon
 #[CoversNothing]
 final class PageviewTest extends AbstractFunctionalTestCase
 {
-    protected array $pathsToLinkInTestInstance = [
-        'typo3conf/ext/tracking/Tests/Functional/Fixtures/sites' => 'typo3conf/sites',
-    ];
-
     protected function setUp(): void
     {
         parent::setUp();
