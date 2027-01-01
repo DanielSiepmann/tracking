@@ -47,8 +47,6 @@
         "saschaegerer/phpstan-typo3": "^3.0",
         "typo3/testing-framework": "^9.3"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "scripts": {
         "post-autoload-dump": [
             "mkdir -p .Build/web/typo3conf/ext/",
