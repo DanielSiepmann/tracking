@@ -1,21 +1,21 @@
 {
   pkgs ? import <nixpkgs> { },
-  php ? "php86",
+  phpVersionString ? "php86",
 }:
 
 let
-  phpEnv = pkgs.${php}.buildEnv {
+  php = pkgs.${phpVersionString}.buildEnv {
     extraConfig = ''
       memory_limit = 4G
     '';
   };
 
-  inherit(phpEnv.packages) composer;
+  inherit(php.packages) composer;
 
   projectInstall = pkgs.writeShellApplication {
     name = "project-install";
     runtimeInputs = [
-      phpEnv
+      php
       composer
     ];
     # .Build/schemas/ is tracked and has to survive.
@@ -27,7 +27,7 @@ let
   projectValidateComposer = pkgs.writeShellApplication {
     name = "project-validate-composer";
     runtimeInputs = [
-      phpEnv
+      php
       composer
     ];
     text = ''
@@ -48,7 +48,7 @@ let
   projectLintPhp = pkgs.writeShellApplication {
     name = "project-lint-php";
     runtimeInputs = [
-      phpEnv
+      php
       pkgs.git
     ];
     text = ''
@@ -58,7 +58,7 @@ let
   projectPhpstan = pkgs.writeShellApplication {
     name = "project-phpstan";
     runtimeInputs = [
-      phpEnv
+      php
     ];
     text = ''
       ./vendor/bin/phpstan analyse
@@ -67,7 +67,7 @@ let
   projectTest = pkgs.writeShellApplication {
     name = "project-test";
     runtimeInputs = [
-      phpEnv
+      php
     ];
     text = ''
       ./vendor/bin/phpunit --testdox
@@ -77,7 +77,7 @@ let
   projectTestMariadb = pkgs.writeShellApplication {
     name = "project-test-mariadb";
     runtimeInputs = [
-      phpEnv
+      php
       pkgs.mariadb
     ];
     text = ''
@@ -119,7 +119,7 @@ let
   projectCgl = pkgs.writeShellApplication {
     name = "project-cgl";
     runtimeInputs = [
-      phpEnv
+      php
     ];
     text = ''
     PHP_CS_FIXER_IGNORE_ENV=1 ./vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -147,7 +147,7 @@ in pkgs.mkShellNoCC {
     projectCglFix
     projectTest
     projectTestMariadb
-    phpEnv
+    php
     composer
     pkgs.yamllint
   ];

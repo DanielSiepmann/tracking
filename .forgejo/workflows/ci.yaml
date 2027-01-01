@@ -44,16 +44,16 @@ jobs:
 
       - uses: 'actions/ci/nixpkgs-version@v1'
         with:
-          arguments: '--argstr php ${{ matrix.php }}'
+          arguments: '--argstr phpVersionString ${{ matrix.php }}'
 
       - name: 'PHP lint'
-        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-lint-php'
+        run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-lint-php'
 
       - name: 'Install dependencies'
-        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-install'
+        run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-install'
 
       - name: 'Code Quality (by PHPStan)'
-        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-phpstan'
+        run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-phpstan'
 
       - name: 'PHPUnit Tests'
-        run: 'nix-shell --argstr php ${{ matrix.php }} --run project-test-mariadb'
+        run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-test-mariadb'
