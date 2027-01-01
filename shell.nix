@@ -21,7 +21,7 @@ let
     # .Build/schemas/ is tracked and has to survive.
     text = ''
       rm -rf .Build/web/ vendor/
-      composer update --prefer-dist --no-progress --working-dir="$PROJECT_ROOT"
+      composer update --prefer-dist --no-progress
     '';
   };
   projectValidateComposer = pkgs.writeShellApplication {
@@ -152,9 +152,5 @@ in pkgs.mkShell {
     pkgs.yamllint
   ];
 
-  shellHook = ''
-    export PROJECT_ROOT="$(pwd)"
-
-    export typo3DatabaseDriver=pdo_sqlite
-  '';
+  typo3DatabaseDriver = "pdo_sqlite";
 }
