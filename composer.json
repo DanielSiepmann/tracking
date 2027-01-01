@@ -6,7 +6,7 @@
     "homepage": "https://daniel-siepmann.de/projects/typo3-extension-tracking.html",
     "support": {
         "email": "coding@daniel-siepmann.de",
-        "source": "https://github.com/DanielSiepmann/tracking/",
+        "source": "https://git.daniel-siepmann.de/danielsiepmann/tracking",
         "issues": "https://github.com/DanielSiepmann/tracking/issues"
     },
     "authors": [
