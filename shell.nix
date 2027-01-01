@@ -128,14 +128,14 @@ let
   projectCglFix = pkgs.writeShellApplication {
     name = "project-cgl-fix";
     runtimeInputs = [
-      phpEnv
+      php
     ];
     text = ''
       PHP_CS_FIXER_IGNORE_ENV=1 ./vendor/bin/php-cs-fixer fix --diff
     '';
   };
 
-in pkgs.mkShell {
+in pkgs.mkShellNoCC {
   name = "TYPO3 Extension Watchlist";
   buildInputs = [
     projectInstall
