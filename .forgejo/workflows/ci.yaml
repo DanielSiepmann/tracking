@@ -52,6 +52,9 @@ jobs:
       - name: 'Install dependencies'
         run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-install'
 
+      - name: 'Check Composer dependencies'
+        run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-check-dependencies'
+
       - name: 'Code Quality (by PHPStan)'
         run: 'nix-shell --argstr phpVersionString ${{ matrix.php }} --run project-phpstan'
 

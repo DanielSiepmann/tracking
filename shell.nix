@@ -64,6 +64,15 @@ let
       ./vendor/bin/phpstan analyse
     '';
   };
+  projectCheckDependencies = pkgs.writeShellApplication {
+    name = "project-check-dependencies";
+    runtimeInputs = [
+      php
+    ];
+    text = ''
+      ./vendor/bin/composer-dependency-analyser
+    '';
+  };
   projectTest = pkgs.writeShellApplication {
     name = "project-test";
     runtimeInputs = [
@@ -143,6 +152,7 @@ in pkgs.mkShellNoCC {
     projectValidateXml
     projectLintPhp
     projectPhpstan
+    projectCheckDependencies
     projectCgl
     projectCglFix
     projectTest

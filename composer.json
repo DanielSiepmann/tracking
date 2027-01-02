@@ -44,7 +44,9 @@
         "friendsofphp/php-cs-fixer": "3.96.2",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5 || ^13.5",
         "saschaegerer/phpstan-typo3": "^3.0",
+        "shipmonk/composer-dependency-analyser": "^1.8",
         "typo3/testing-framework": "^9.3"
     },
     "scripts": {
